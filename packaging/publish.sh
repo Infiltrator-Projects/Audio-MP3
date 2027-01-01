@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Audio-MP3 $version" \
-        --notes 'Both installers put audio-mp3.so in /System/Resources/DataTypes/Audio. The provider ID is audio-mp3. This version only recognises test records. Real files remain unsupported.'
+        --notes 'Installs audio-mp3.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
