@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-audio-mp3 version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Audio'
-readonly target="$directory/sample-audio-mp3.so"
+readonly target="$directory/audio-mp3.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/audio-mp3-$version-native-installer.run"
 work=$(mktemp -d)

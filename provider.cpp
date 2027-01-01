@@ -2,8 +2,8 @@
 #include <infiltratr/file_providers_v1.h>
 
 namespace {
-// Only the test record belongs to this sample. Never claim a real MP3 file.
-constexpr char signature[] = "sample-audio-mp3\n";
+// Accept only the private test record until the file decoder is implemented.
+constexpr char signature[] = "audio-mp3\n";
 constexpr size_t prefix = sizeof signature - 1;
 
 int32_t probe(const InfiltratrFileSourceV1 *source)
@@ -74,8 +74,8 @@ constexpr InfiltratrAudioProviderV1 make_table()
     InfiltratrAudioProviderV1 api{};
     api.struct_size = sizeof api;
     api.abi_version = INFILTRATR_AUDIO_PROVIDER_ABI;
-    api.id = "sample-audio-mp3";
-    api.name = "MP3 sample";
+    api.id = "audio-mp3";
+    api.name = "MP3";
     api.extensions = "";
     api.probe = probe;
     api.open = open_reader;

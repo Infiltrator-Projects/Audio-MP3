@@ -8,7 +8,7 @@
     fprintf(stderr, "line %d failed: %s\n", __LINE__, #condition); return 1; \
 } } while (0)
 
-static const uint8_t record[] = "sample-audio-mp3\n\x20\xe0";
+static const uint8_t record[] = "audio-mp3\n\x20\xe0";
 
 static int32_t read_bytes(void *context, uint64_t offset, void *data, size_t count)
 {
@@ -30,7 +30,7 @@ int main(int argc, char **argv)
     memcpy(&entry, &symbol, sizeof entry);
     const InfiltratrAudioProviderV1 *api = entry();
     CHECK(api == entry() && infiltratr_audio_provider_v1_valid(api));
-    CHECK(!strcmp(api->id, "sample-audio-mp3") && !api->extensions[0]);
+    CHECK(!strcmp(api->id, "audio-mp3") && !api->extensions[0]);
     CHECK(!api->repair && !api->check);
 
     uint8_t data[sizeof record];
